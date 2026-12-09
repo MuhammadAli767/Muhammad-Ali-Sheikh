@@ -15,7 +15,7 @@ import './styles.css';
 
 const base = import.meta.env.BASE_URL;
 const artwork = (name: string) => base + 'artwork/' + name + '.webp';
-const navigation = [['Work', '#work'], ['About', '#about'], ['Skills', '#skills'], ['Experience', '#experience'], ['Services', '#services']];
+const navigation = [['Work', '#work'], ['About', '#about'], ['Skills', '#skills'], ['Experience', '#experience'], ['Education', '#education'], ['Services', '#services']];
 const links = [
   { label: 'LinkedIn', href: profile.linkedin, Icon: Linkedin },
   { label: 'Email', href: 'mailto:' + profile.email, Icon: Mail },
@@ -100,8 +100,8 @@ function Reveal({ children, className }: { children: ReactNode; className?: stri
   return <motion.div className={className} initial={reduced ? false : { opacity: 0.65, y: 15 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.45 }}>{children}</motion.div>;
 }
 
-function SectionHeading({ label, title, children }: { label: string; title: string; children?: ReactNode }) {
-  return <div className="section-heading"><span className="eyebrow"><Asterisk size={17} aria-hidden />{label}</span><h2>{title}</h2>{children && <p>{children}</p>}</div>;
+function SectionHeading({ label, title, children }: { label?: string; title: string; children?: ReactNode }) {
+  return <div className="section-heading">{label && <span className="eyebrow"><Asterisk size={17} aria-hidden />{label}</span>}<h2>{title}</h2>{children && <p>{children}</p>}</div>;
 }
 
 function Tags({ items }: { items: string[] }) {
@@ -201,10 +201,10 @@ function Skills() {
 }
 
 function Experience() {
-  return <section id="experience" className="section section-band">
+  return <section id="experience" className="section section-band" aria-label="Experience">
     <div className="shell">
-      <SectionHeading label="Experience & education" title="My professional background" />
-      <Reveal className="timeline">
+      <SectionHeading title="Experience" />
+      <Reveal>
         <article className="timeline-item">
           <span className="timeline-icon"><BriefcaseBusiness size={23} aria-hidden /></span>
           <div className="timeline-card">
@@ -214,16 +214,24 @@ function Experience() {
             <details><summary>Responsibilities and practical experience</summary><ul className="checklist">{responsibilities.map(item => <li key={item}><Check size={15} aria-hidden />{item}</li>)}</ul></details>
           </div>
         </article>
-        <article id="education" className="timeline-item">
-          <span className="timeline-icon"><GraduationCap size={23} aria-hidden /></span>
-          <div className="timeline-card">
-            <p className="project-category">Hamdard University, Karachi</p>
-            <h3>Bachelor of Science in Software Engineering</h3>
-            <Tags items={['Graduated in 2025', 'CGPA 3.38']} />
-          </div>
-        </article>
       </Reveal>
     </div>
+  </section>;
+}
+
+function Education() {
+  return <section id="education" className="section shell" aria-label="Education">
+    <SectionHeading title="Education" />
+    <Reveal>
+      <article className="timeline-item">
+        <span className="timeline-icon"><GraduationCap size={23} aria-hidden /></span>
+        <div className="timeline-card">
+          <p className="project-category">Hamdard University, Karachi</p>
+          <h3>Bachelor of Science in Software Engineering</h3>
+          <Tags items={['Graduated in 2025', 'CGPA 3.38']} />
+        </div>
+      </article>
+    </Reveal>
   </section>;
 }
 
@@ -319,7 +327,7 @@ function Contact() {
 function Footer() {
   return <footer className="footer"><div className="shell">
     <div className="footer-main"><div><Brand /><p>Muhammad Ali Sheikh · Software Engineer &amp; Microsoft Power Platform Developer</p><p>Building meaningful digital experiences through technology, creativity, and innovation.</p></div>
-      <div><nav aria-label="Footer navigation">{[...navigation, ['Education', '#education'], ['Contact', '#contact']].map(([label, href]) => <a href={href} key={href}>{label}</a>)}</nav><Socials /></div>
+      <div><nav aria-label="Footer navigation">{[...navigation, ['Contact', '#contact']].map(([label, href]) => <a href={href} key={href}>{label}</a>)}</nav><Socials /></div>
     </div>
     <div className="footer-bottom"><small>© {new Date().getFullYear()} Muhammad Ali Sheikh.</small><a href="#top"><ArrowUp size={16} aria-hidden /> Back to top</a></div>
   </div></footer>;
@@ -329,7 +337,7 @@ function App() {
   return <MotionConfig reducedMotion="user"><div id="top">
     <a className="skip-link" href="#main">Skip to content</a>
     <Header />
-    <main id="main" tabIndex={-1}><Hero /><Work /><About /><Skills /><Experience /><Services /><Contact /></main>
+    <main id="main" tabIndex={-1}><Hero /><Work /><About /><Skills /><Experience /><Education /><Services /><Contact /></main>
     <Footer />
   </div></MotionConfig>;
 }
