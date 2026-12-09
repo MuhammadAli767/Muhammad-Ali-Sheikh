@@ -23,6 +23,10 @@ export async function handler(event) {
     console.warn('Contact confirmation sender is not configured.');
     return noContent;
   }
+  if (!/^[a-z0-9]{16}$/i.test(password)) {
+    console.warn('The Gmail App Password is not in the expected 16-character format.');
+    return noContent;
+  }
 
   connectLambda(event);
   const confirmations = getStore('portfolio-contact-confirmations');
@@ -52,7 +56,9 @@ export async function handler(event) {
     if (error?.responseCode >= 400 || error?.code === 'EAUTH' || error?.code === 'EENVELOPE') {
       await confirmations.delete(payload.id);
     }
-    console.error('Gmail could not confirm acceptance of a portfolio reply.');
+    const code = typeof error?.code === 'string' && /^[A-Z_]{2,32}$/.test(error.code) ? error.code : 'UNKNOWN';
+    const smtpStatus = Number.isInteger(error?.responseCode) ? error.responseCode : null;
+    console.error('Gmail could not confirm acceptance of a portfolio reply.', { code, smtpStatus });
     return { statusCode: 502 };
   }
 
