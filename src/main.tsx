@@ -75,7 +75,7 @@ function Hero() {
         <p className="hero-description">I'm a Software Engineer specializing in Microsoft Dynamics 365, Power Platform, cloud solutions, and modern application development. I build intelligent business applications and automate complex workflows.</p>
         <div className="hero-actions">
           <a className="button primary" href="#work">Explore my work</a>
-          <a className="button secondary" href={profile.cv || 'mailto:' + profile.email + '?subject=CV%20request'} download={profile.cv ? true : undefined}>{profile.cv ? <Download size={17} aria-hidden /> : <Mail size={17} aria-hidden />}{profile.cv ? 'Download CV' : 'Request CV'}</a>
+          <a className="button secondary" href={profile.cv} download><Download size={17} aria-hidden /> Download CV</a>
         </div>
         <div className="hero-meta"><MapPin size={16} aria-hidden /><span>{profile.location}</span><span className="divider" /><Socials /><a className="inline-link hero-connect" href="#contact">Let's connect</a></div>
       </motion.div>

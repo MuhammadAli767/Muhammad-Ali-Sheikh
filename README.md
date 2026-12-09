@@ -17,7 +17,9 @@ Run `pnpm build` for a production build. Deploy the `dist` folder to a static ho
 
 The contact form sends messages through FormSubmit. Submit a test from the hosted site and confirm the activation email sent to Muhammad's inbox. Direct email remains available. Set `VITE_CONTACT_ENDPOINT` to the verified FormSubmit endpoint if using a private form token.
 
-When an actual CV is available, place it in `public/`, set `VITE_CV_PATH=/your-cv.pdf` in `.env.local`, and build again. Before a CV is supplied, the same area links to an email request.
+The Download CV button serves `public/Muhammad Ali Sheikh CV.pdf`. To update the CV, replace that PDF using the same filename and rebuild. For a different filename, update the CV URL in `src/data.ts` or set `VITE_CV_PATH` in `.env.local`.
+
+Keep browser-facing files in `public/`, including the PDF, `mark.svg`, and `artwork/`. Keep the React code in `src/` and the package, lockfile, and TypeScript configuration in the project root. The build generates `dist/`, and the package manager creates `node_modules/`.
 
 Set `VITE_SITE_URL` at build time to give the Open Graph preview an absolute origin.
 

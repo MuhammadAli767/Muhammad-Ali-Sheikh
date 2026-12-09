@@ -3,7 +3,7 @@ export const profile = {
   email: 'muhammadalisheikh767@gmail.com',
   linkedin: 'https://linkedin.com/in/muhammad-ali-sheikh-836934246',
   location: 'Karachi, Pakistan',
-  cv: import.meta.env.VITE_CV_PATH as string | undefined,
+  cv: import.meta.env.VITE_CV_PATH || import.meta.env.BASE_URL + encodeURIComponent('Muhammad Ali Sheikh CV.pdf'),
 };
 
 export const groups = [
