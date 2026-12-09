@@ -290,7 +290,7 @@ function Contact() {
       if (!response.ok) throw new Error('Message submission was not confirmed');
       form.reset();
       setSubject('');
-      setStatus({ state: 'success', message: 'Thanks for reaching out. Your message was submitted.' });
+      setStatus({ state: 'success', message: 'Your message was submitted. Check your inbox for a confirmation email.' });
     } catch {
       setStatus({ state: 'error', message: 'Your message could not be sent. Please try again or use the direct email link.' });
     } finally {

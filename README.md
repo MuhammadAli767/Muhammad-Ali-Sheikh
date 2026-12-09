@@ -17,6 +17,8 @@ Run `pnpm build` for a production build. Deploy the `dist` folder to a static ho
 
 The GitHub Pages and Netlify versions both submit to `netlify/functions/contact.mjs` on the production Netlify site. That function validates the request and forwards it to the Netlify Forms definition in `public/contact-form.html`. Netlify sends email notifications for verified `portfolio-contact` submissions. Keep form detection enabled, keep the notification recipient configured, and include the `netlify/functions` directory when deploying to Netlify. The send endpoint accepts requests from the two production origins.
 
+`netlify/functions/submission-created.mjs` sends a confirmation email to the submitter after Netlify verifies the submission. Set `CONTACT_GMAIL_APP_PASSWORD` in Netlify as a secret available to production Functions. Use a Gmail App Password for the portfolio sender account. Netlify Blobs records submission IDs to avoid sending the same confirmation twice.
+
 The Download CV button serves `public/Muhammad Ali Sheikh CV.pdf`. To update the CV, replace that PDF using the same filename and rebuild. For a different filename, update the CV URL in `src/data.ts` or set `VITE_CV_PATH` in `.env.local`.
 
 Keep browser-facing files in `public/`, including the PDF, `mark.svg`, and `artwork/`. Keep the React code in `src/` and the package, lockfile, and TypeScript configuration in the project root. The build generates `dist/`, and the package manager creates `node_modules/`.
