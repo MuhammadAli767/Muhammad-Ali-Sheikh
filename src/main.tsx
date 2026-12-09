@@ -9,7 +9,7 @@ import {
 } from 'lucide-react';
 import '@fontsource-variable/inter';
 import '@fontsource-variable/manrope';
-import { groups, profile, projects, responsibilities, services } from './data';
+import { education, experience, groups, profile, projects, services } from './data';
 import type { Project } from './data';
 import './styles.css';
 
@@ -204,17 +204,28 @@ function Experience() {
   return <section id="experience" className="section section-band" aria-label="Experience">
     <div className="shell">
       <SectionHeading title="Experience" />
-      <Reveal>
-        <article className="timeline-item">
-          <span className="timeline-icon"><BriefcaseBusiness size={23} aria-hidden /></span>
-          <div className="timeline-card">
-            <header><div><p className="project-category">Microsharp Solutions</p><h3>Microsoft Dynamics 365 &amp; Power Platform Developer</h3></div><span className="current"><span className="signal" /> Current role</span></header>
-            <p className="location"><MapPin size={16} aria-hidden />{profile.location}</p>
-            <p>I contribute to enterprise business applications, custom portal development, workflow automation, and system integrations.</p>
-            <details><summary>Responsibilities and practical experience</summary><ul className="checklist">{responsibilities.map(item => <li key={item}><Check size={15} aria-hidden />{item}</li>)}</ul></details>
-          </div>
-        </article>
-      </Reveal>
+      <div className="timeline-list">
+        {experience.map(job => <Reveal key={job.company}>
+          <article className="timeline-item">
+            <span className="timeline-icon"><BriefcaseBusiness size={23} aria-hidden /></span>
+            <div className="timeline-card">
+              <header>
+                <div><p className="project-category">{job.company}</p><h3>{job.role}</h3></div>
+                {job.current && <span className="current"><span className="signal" /> Current role</span>}
+              </header>
+              <div className="timeline-meta">
+                <p>{job.dates}</p>
+                {job.location && <p className="location"><MapPin size={16} aria-hidden />{job.location}</p>}
+              </div>
+              <p>{job.summary}</p>
+              {job.responsibilities.length > 0 && <details>
+                <summary>Responsibilities</summary>
+                <ul className="checklist">{job.responsibilities.map(item => <li key={item}><Check size={15} aria-hidden />{item}</li>)}</ul>
+              </details>}
+            </div>
+          </article>
+        </Reveal>)}
+      </div>
     </div>
   </section>;
 }
@@ -222,16 +233,18 @@ function Experience() {
 function Education() {
   return <section id="education" className="section shell" aria-label="Education">
     <SectionHeading title="Education" />
-    <Reveal>
-      <article className="timeline-item">
-        <span className="timeline-icon"><GraduationCap size={23} aria-hidden /></span>
-        <div className="timeline-card">
-          <p className="project-category">Hamdard University, Karachi</p>
-          <h3>Bachelor of Science in Software Engineering</h3>
-          <Tags items={['Graduated in 2025', 'CGPA 3.38']} />
-        </div>
-      </article>
-    </Reveal>
+    <div className="timeline-list">
+      {education.map(study => <Reveal key={study.institution}>
+        <article className="timeline-item">
+          <span className="timeline-icon"><GraduationCap size={23} aria-hidden /></span>
+          <div className="timeline-card">
+            <p className="project-category">{study.institution}</p>
+            <h3>{study.qualification}</h3>
+            <Tags items={[study.dates, ...study.details]} />
+          </div>
+        </article>
+      </Reveal>)}
+    </div>
   </section>;
 }
 

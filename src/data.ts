@@ -20,25 +20,66 @@ export const groups = [
   ['API Integrations', 'REST API Development|REST API Integration|Microsoft Graph API|Dataverse Web API|SharePoint API|OAuth 2.0|API Authentication|Access Tokens|Client ID and Client Secret|JSON Data Processing|Third-Party Integrations'],
 ] as const;
 
-export const responsibilities = [
-  'Develop and customize Microsoft Power Pages portals.',
-  'Build business applications with Power Apps.',
-  'Automate workflows with Power Automate.',
-  'Manage Microsoft Dataverse tables and relationships.',
-  'Implement custom Power Pages Server Logic.',
-  'Develop reusable Web Templates and Page Templates.',
-  'Implement role-based access control.',
-  'Integrate REST APIs with Microsoft business applications.',
-  'Customize portal interfaces with JavaScript and jQuery.',
-  'Integrate SharePoint with Power Platform applications.',
-  'Work with the Microsoft Graph API.',
-  'Develop Power BI reports and data models.',
-  'Implement FetchXML-based data retrieval.',
-  'Troubleshoot portal and Dataverse issues.',
-  'Automate enterprise business processes.',
-  'Manage document and image integrations.',
-  'Implement custom data filtering and retrieval.',
-  'Improve application maintainability and data handling.',
+export const experience = [
+  {
+    company: 'Microsharp Solutions',
+    role: 'Microsoft Dynamics Consultant / Power App Developer',
+    dates: 'Sep 2025 – Present',
+    location: 'Karachi, Pakistan (On-site)',
+    current: true,
+    summary: 'I deliver Dynamics 365 and Dataverse solutions for clients, from business applications and portals to workflow automation and reporting.',
+    responsibilities: [
+      'Design business solutions using Power Apps, Power Automate, Power Pages, and Power BI.',
+      'Integrate Dataverse, SharePoint, and Azure Functions to automate business processes based on client requirements.',
+      'Work with stakeholders to develop custom applications and dashboards that improve operations and support data-driven decisions.',
+      'Customize Power Pages portals with reusable templates, Server Logic, JavaScript, and jQuery.',
+      'Implement role-based access and custom data filtering with FetchXML.',
+      'Integrate REST APIs and Microsoft Graph for document and image workflows.',
+      'Manage Dataverse tables and relationships, build Power BI data models, and troubleshoot portal and Dataverse issues.',
+    ],
+  },
+  {
+    company: 'Trixone Technologies',
+    role: 'Web Developer',
+    dates: 'Nov 2023 – Aug 2025',
+    location: 'Karachi, Pakistan (On-site)',
+    current: false,
+    summary: 'I developed and maintained web applications across the full software development lifecycle.',
+    responsibilities: [
+      'Developed and maintained web applications using C# and front-end development practices.',
+      'Built and managed database-driven web solutions using PHP and JavaScript.',
+    ],
+  },
+  {
+    company: 'The Elev8 (Design & Development Agency)',
+    role: 'Web Developer',
+    dates: 'Jan 2023 – Oct 2023',
+    location: '',
+    current: false,
+    summary: 'I developed web solutions using C# and HTML as part of a design and development agency team.',
+    responsibilities: [],
+  },
+];
+
+export const education = [
+  {
+    institution: 'Hamdard University, Karachi',
+    qualification: 'Bachelor of Software Engineering',
+    dates: '2021 – 2025',
+    details: ['CGPA 3.38'],
+  },
+  {
+    institution: 'Jinnah Government College',
+    qualification: 'Intermediate in Computer Science',
+    dates: '2019 – 2021',
+    details: [],
+  },
+  {
+    institution: 'S.M Public Academy',
+    qualification: 'Matriculation in Computer Science',
+    dates: '2019',
+    details: [],
+  },
 ];
 
 export interface Project {
