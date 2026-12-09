@@ -282,15 +282,12 @@ function Contact() {
     busy.current = true;
     setStatus({ state: 'sending', message: 'Sending your message…' });
     try {
-      const response = await fetch(import.meta.env.VITE_CONTACT_ENDPOINT || 'https://formsubmit.co/ajax/' + profile.email, {
+      const response = await fetch('https://muhammad-ali-sheikh-portfolio.netlify.app/.netlify/functions/contact', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ ...data, _subject: 'Portfolio: ' + data.subject, _template: 'table' }),
+        body: new URLSearchParams(data),
         signal: AbortSignal.timeout(15000),
       });
-      const result = await response.json();
-      const activation = /activat|confirm your email/i.test(result.message ?? '');
-      if (!response.ok || activation || (result.success !== true && result.success !== 'true')) throw new Error('Message delivery was not confirmed');
+      if (!response.ok) throw new Error('Message submission was not confirmed');
       form.reset();
       setSubject('');
       setStatus({ state: 'success', message: 'Thanks for reaching out. Your message was submitted.' });
@@ -310,14 +307,14 @@ function Contact() {
         <span><MapPin size={19} aria-hidden />{profile.location}</span>
       </div>
     </div>
-    <form className="contact-form" onSubmit={submit} method="post" action={'https://formsubmit.co/' + profile.email}>
+    <form className="contact-form" onSubmit={submit}>
       <div className="form-pair">
         <label htmlFor="contact-name">Full name<input id="contact-name" name="name" autoComplete="name" required maxLength={120} /></label>
         <label>Email address<input name="email" autoComplete="email" type="email" required maxLength={254} /></label>
       </div>
       <label>Subject<input name="subject" required maxLength={180} value={subject} onChange={event => setSubject(event.target.value)} /></label>
       <label>Message<textarea name="message" rows={5} required maxLength={4000} /></label>
-      <input name="_honey" className="honey" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+      <input name="bot-field" className="honey" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <button className="button primary" type="submit" disabled={status?.state === 'sending'}>{status?.state === 'sending' ? <LoaderCircle className="spinner" size={18} aria-hidden /> : <Mail size={18} aria-hidden />} {status?.state === 'sending' ? 'Sending message' : 'Send message'}</button>
       <p role="status" className={'form-status ' + (status?.state || '')}>{status?.message}</p>
     </form>

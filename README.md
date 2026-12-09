@@ -15,7 +15,7 @@ Run `pnpm build` for a production build. Deploy the `dist` folder to a static ho
 
 ## Contact and CV
 
-The contact form sends messages through FormSubmit. Submit a test from the hosted site and confirm the activation email sent to Muhammad's inbox. Direct email remains available. Set `VITE_CONTACT_ENDPOINT` to the verified FormSubmit endpoint if using a private form token.
+The GitHub Pages and Netlify versions both submit to `netlify/functions/contact.mjs` on the production Netlify site. That function validates the request and forwards it to the Netlify Forms definition in `public/contact-form.html`. Netlify sends email notifications for verified `portfolio-contact` submissions. Keep form detection enabled, keep the notification recipient configured, and include the `netlify/functions` directory when deploying to Netlify. The send endpoint accepts requests from the two production origins.
 
 The Download CV button serves `public/Muhammad Ali Sheikh CV.pdf`. To update the CV, replace that PDF using the same filename and rebuild. For a different filename, update the CV URL in `src/data.ts` or set `VITE_CV_PATH` in `.env.local`.
 
