@@ -9,6 +9,40 @@ const portfolioSources = new Set([
 const singleEmail = /^[a-z\d.!#$%&'*+/=?^_`{|}~-]+@[a-z\d](?:[a-z\d.-]*[a-z\d])?\.[a-z\d]{2,63}$/i;
 const noContent = { statusCode: 204 };
 
+const confirmationHeading = 'Thanks for getting in touch.';
+const confirmationMessage = 'I received the message you sent through my portfolio. I’ll be in touch by email.';
+const followUp = 'If you have anything to add, you can reply directly to this email.';
+const confirmationHtml = `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Your message to Muhammad Ali Sheikh</title>
+  </head>
+  <body style="margin:0;background-color:#f8f9fc;color:#172844;font:16px/1.6 Arial,sans-serif;">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#f8f9fc;">
+      <tr>
+        <td align="center" style="padding:32px 12px;">
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:560px;background-color:#ffffff;border:1px solid #cbd8e8;border-radius:12px;">
+            <tr>
+              <td style="padding:18px 24px;background-color:#e7eef8;border-bottom:1px solid #cbd8e8;border-radius:12px 12px 0 0;color:#244778;font-size:15px;font-weight:bold;">
+                Muhammad Ali Sheikh
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:28px 24px 32px;">
+                <h1 style="margin:0 0 12px;font-size:26px;line-height:1.25;color:#172844;">${confirmationHeading}</h1>
+                <p style="margin:0 0 12px;">${confirmationMessage}</p>
+                <p style="margin:0;color:#415473;">${followUp}</p>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>`;
+
 // Netlify invokes this event function after a form submission is verified.
 export async function handler(event) {
   const { payload } = JSON.parse(event.body);
@@ -47,8 +81,9 @@ export async function handler(event) {
     await transport.sendMail({
       from: { name: 'Muhammad Ali Sheikh', address: sender },
       to: { address: recipient },
-      subject: 'I received your portfolio message',
-      text: 'Thank you for reaching out through my portfolio. I received your message and will get back to you as soon as I can.\n\nMuhammad Ali Sheikh',
+      subject: 'Your message to Muhammad Ali Sheikh',
+      text: [confirmationHeading, confirmationMessage, followUp, 'Muhammad Ali Sheikh'].join('\n\n'),
+      html: confirmationHtml,
       headers: { 'Auto-Submitted': 'auto-replied', 'X-Auto-Response-Suppress': 'All' },
     });
   } catch (error) {
