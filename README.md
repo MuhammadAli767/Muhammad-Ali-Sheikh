@@ -1,0 +1,40 @@
+# Muhammad Ali Sheikh portfolio
+
+## Local development
+
+Use Node.js 22.12+ and pnpm. From this folder, run:
+
+```powershell
+pnpm install
+pnpm dev
+```
+
+Open [http://localhost:5173](http://localhost:5173) or the `Local` URL Vite prints. Press `Ctrl+C` to stop the server. If PowerShell cannot find pnpm and npm is available, run `npm install -g pnpm` once, then reopen PowerShell.
+
+Run `pnpm build` for a production build. Deploy the `dist` folder to a static host, or run `pnpm preview` to check it locally.
+
+## Contact and CV
+
+The contact form sends messages through FormSubmit. Submit a test from the hosted site and confirm the activation email sent to Muhammad's inbox. Direct email remains available. Set `VITE_CONTACT_ENDPOINT` to the verified FormSubmit endpoint if using a private form token.
+
+When an actual CV is available, place it in `public/`, set `VITE_CV_PATH=/your-cv.pdf` in `.env.local`, and build again. Before a CV is supplied, the same area links to an email request.
+
+Set `VITE_SITE_URL` at build time to give the Open Graph preview an absolute origin.
+
+## Visual assets
+
+The supplied portrait is served as WebP at two widths. The seven project images in `public/artwork` were created with built-in ImageGen. They are light interface mockups based on the project descriptions.
+
+### Shared ImageGen prompt
+
+> Landscape 3:2 editorial software product mockup for a light-mode professional portfolio. One clearly recognizable front-facing product scene centered within safe margins, balanced composition and high clarity. Matte solid pale cool-gray-blue background (#e4eaf3), warm white (#fcfbf7) main interface surfaces, deep navy ink (#182b4a) and quiet denim-blue (#41648f) details. Clean modern enterprise software UI with subtle borders, avoid ornamental decorations. Small simplified text strokes and short generic UI elements only, no giant titles, no names, no logos. No perspective tilt, no black surfaces, no gradient, no glow, no violet, no green, no cyan, no teal, no gold. This is an illustrative software concept, not a real product screenshot.
+
+The subject appended to each prompt was:
+
+- **chase** — An enterprise operations web app showing a sidebar, a large task schedule board with clean blue task bars and pale gray rows, alongside an inspection checklist.
+- **server** — A developer console with a short code pane, two understated execution controls, and a tidy tabular results pane with subtle blue row highlights.
+- **assistant** — An enterprise assistant app with alternating conversation blocks, two compact document source cards and a restrained input field.
+- **sharepoint** — A document and image workspace with a navigation sidebar, two rows of compact file cards and a few light neutral architecture photos embedded as thumbnails.
+- **analytics** — A business intelligence application with a restrained navy and denim bar chart, thin dark-blue trend line, pale white comparison table and a few summary cards.
+- **web** — A desktop browser and a small tablet showing a refined responsive website with cream content blocks, a deep navy hero panel and white navigation.
+- **mobile** — Two modern phone frames with white interface screens, one with a workflow list view, another with a compact metrics and detail view.
